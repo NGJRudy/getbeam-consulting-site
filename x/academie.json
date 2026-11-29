@@ -194,53 +194,303 @@
       "id": "module-2",
       "section": "parcours",
       "type": "pdf",
-      "minutes": 0,
+      "minutes": 20,
       "titre": {
         "fr": "Module 2 · Approcher les entreprises",
         "en": "Module 2 · Approaching companies"
       },
       "resume": {
-        "fr": "",
+        "fr": "Trouver la bonne entreprise, la préparer dans votre espace, obtenir le feu vert, la vidéo automatique, le rendez-vous, les reports et les relances.",
         "en": ""
       },
       "fichier": {
-        "fr": "",
+        "fr": "/consultants/academie/docs/module-2-approcher-les-entreprises.pdf",
         "en": ""
       },
       "couleur": "#E8784A",
       "objectifs": {
-        "fr": [],
+        "fr": [
+          "Choisir une entreprise qui a vraiment besoin de BEAM, et savoir à qui parler.",
+          "Préparer une entreprise dans votre espace et obtenir le feu vert de BEAM.",
+          "Caler, reporter et suivre un rendez-vous sans que l'entreprise fasse d'effort.",
+          "Connaître les règles : ce qu'on fait toujours, ce qu'on ne fait jamais."
+        ],
         "en": []
       },
-      "chapitres": [],
-      "pages": {},
-      "hauteurs": {}
+      "chapitres": [
+        {
+          "page": 2,
+          "titre": {
+            "fr": "Au programme",
+            "en": ""
+          }
+        },
+        {
+          "page": 3,
+          "titre": {
+            "fr": "BEAM en 30 secondes",
+            "en": ""
+          }
+        },
+        {
+          "page": 4,
+          "titre": {
+            "fr": "Votre espace consultant",
+            "en": ""
+          }
+        },
+        {
+          "page": 5,
+          "titre": {
+            "fr": "Qui cibler, et à qui parler",
+            "en": ""
+          }
+        },
+        {
+          "page": 6,
+          "titre": {
+            "fr": "Préparer une entreprise",
+            "en": ""
+          }
+        },
+        {
+          "page": 8,
+          "titre": {
+            "fr": "Le feu vert de BEAM",
+            "en": ""
+          }
+        },
+        {
+          "page": 9,
+          "titre": {
+            "fr": "La vidéo automatique",
+            "en": ""
+          }
+        },
+        {
+          "page": 10,
+          "titre": {
+            "fr": "Le rendez-vous",
+            "en": ""
+          }
+        },
+        {
+          "page": 11,
+          "titre": {
+            "fr": "Reporter un rendez-vous",
+            "en": ""
+          }
+        },
+        {
+          "page": 12,
+          "titre": {
+            "fr": "Suivre et relancer ses entreprises",
+            "en": ""
+          }
+        },
+        {
+          "page": 13,
+          "titre": {
+            "fr": "Les règles à respecter",
+            "en": ""
+          }
+        },
+        {
+          "page": 14,
+          "titre": {
+            "fr": "Ce que vous gagnez",
+            "en": ""
+          }
+        },
+        {
+          "page": 15,
+          "titre": {
+            "fr": "Vos 3 premières actions",
+            "en": ""
+          }
+        }
+      ],
+      "pages": {
+        "fr": 15
+      },
+      "hauteurs": {
+        "fr": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ]
+      }
     },
     {
       "id": "module-3",
       "section": "parcours",
       "type": "pdf",
-      "minutes": 0,
+      "minutes": 25,
       "titre": {
         "fr": "Module 3 · Le protocole BEAM Network",
         "en": "Module 3 · The BEAM Network protocol"
       },
       "resume": {
-        "fr": "",
+        "fr": "La présentation BEAM utilisée en rendez-vous : le protocole et le réseau, les six fonctions, déplacer, partager avec les Rooms, automatiser avec Studio, et comment tester BEAM.",
         "en": ""
       },
       "fichier": {
-        "fr": "",
+        "fr": "/consultants/academie/docs/module-3-protocole-beam-network.pdf",
         "en": ""
       },
       "couleur": "#2350D8",
       "objectifs": {
-        "fr": [],
+        "fr": [
+          "Expliquer ce qu'est BEAM : un protocole et un réseau mondial pour les données.",
+          "Présenter les trois usages : déplacer, partager (Rooms), automatiser (Studio).",
+          "Poser les bonnes questions sur les données de l'entreprise.",
+          "Proposer un premier test sur ses propres données."
+        ],
         "en": []
       },
-      "chapitres": [],
-      "pages": {},
-      "hauteurs": {}
+      "chapitres": [
+        {
+          "page": 2,
+          "titre": {
+            "fr": "Au programme",
+            "en": ""
+          }
+        },
+        {
+          "page": 3,
+          "titre": {
+            "fr": "Un protocole et un réseau mondial",
+            "en": ""
+          }
+        },
+        {
+          "page": 4,
+          "titre": {
+            "fr": "Vos données aujourd'hui",
+            "en": ""
+          }
+        },
+        {
+          "page": 5,
+          "titre": {
+            "fr": "Six fonctions",
+            "en": ""
+          }
+        },
+        {
+          "page": 6,
+          "titre": {
+            "fr": "Là où BEAM fait la différence",
+            "en": ""
+          }
+        },
+        {
+          "page": 7,
+          "titre": {
+            "fr": "Déplacer : le moteur de transfert",
+            "en": ""
+          }
+        },
+        {
+          "page": 8,
+          "titre": {
+            "fr": "Partager : les Rooms",
+            "en": ""
+          }
+        },
+        {
+          "page": 9,
+          "titre": {
+            "fr": "Automatiser : BEAM Studio",
+            "en": ""
+          }
+        },
+        {
+          "page": 10,
+          "titre": {
+            "fr": "Où BEAM fait gagner du temps",
+            "en": ""
+          }
+        },
+        {
+          "page": 11,
+          "titre": {
+            "fr": "Chaque équipe se connecte à sa façon",
+            "en": ""
+          }
+        },
+        {
+          "page": 12,
+          "titre": {
+            "fr": "Là où BEAM excelle",
+            "en": ""
+          }
+        },
+        {
+          "page": 13,
+          "titre": {
+            "fr": "Réussir le test",
+            "en": ""
+          }
+        },
+        {
+          "page": 14,
+          "titre": {
+            "fr": "Prochaines étapes",
+            "en": ""
+          }
+        },
+        {
+          "page": 16,
+          "titre": {
+            "fr": "Tout pour démarrer",
+            "en": ""
+          }
+        },
+        {
+          "page": 17,
+          "titre": {
+            "fr": "Glossaire",
+            "en": ""
+          }
+        }
+      ],
+      "pages": {
+        "fr": 17
+      },
+      "hauteurs": {
+        "fr": [
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900,
+          900
+        ]
+      }
     },
     {
       "id": "conditions",
