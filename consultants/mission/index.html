@@ -6,111 +6,131 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap">
 <style>
-/* VOICE jeu de formation, sérieux mais vivant
-   IDEA une salle de contrôle de réseau : le consultant câble la solution, BEAM l'exécute sous ses yeux
-   PICTURE le plateau SVG : source à gauche, cœur BEAM, destinations à droite, morceaux de données qui volent
-   COLOUR nuit #0b1020, bleu BEAM #3d6bff, flux cyan #57e3ff, succès #3ddc97, erreur #ff6b5b
-   TYPE Sora (titres) + Open Sans (texte)
-   LAYOUT plateau en haut sur toute la largeur, choix en dessous ; laptop : plateau à gauche, choix à droite */
-:root{--bg:#0b1020;--bg2:#121a33;--panel:#161f3d;--line:#26325c;--ink:#eef2ff;--muted:#9aa6cf;--beam:#3d6bff;--flux:#57e3ff;--ok:#3ddc97;--ko:#ff6b5b;--or:#ffc24b}
+/* VOICE jeu de formation : un geste, un but, une récompense
+   IDEA brancher un tuyau de données : départ → BEAM → arrivée, et les voir couler
+   PICTURE le plateau : trois zones où l'on glisse des cartes au doigt, puis les morceaux de données qui volent
+   COLOUR nuit #0b1020, bleu BEAM #3d6bff, données cyan #57e3ff, succès #3ddc97, erreur #ff6b5b, étoiles #ffc24b
+   TYPE Sora (titres, chiffres) + Open Sans (texte)
+   LAYOUT objectif en une phrase, plateau dessous, bac de cartes en bas ; sur ordinateur plateau à gauche, cartes à droite */
+:root{--bg:#0b1020;--panel:#151e3c;--line:#27346a;--ink:#eef2ff;--muted:#9aa6cf;--beam:#3d6bff;--flux:#57e3ff;--ok:#3ddc97;--ko:#ff6b5b;--or:#ffc24b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Open Sans',Arial,sans-serif;overflow-x:clip}
-body{min-height:100svh;background:radial-gradient(1200px 600px at 70% -10%,#1d2a63 0,transparent 60%),var(--bg)}
-.wrap{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px,env(safe-area-inset-left,0px)) 40px max(4vw,16px,env(safe-area-inset-right,0px))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 14px}
+body{min-height:100svh;background:radial-gradient(1100px 560px at 75% -10%,#1d2a63 0,transparent 60%),var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px max(4vw,16px,env(safe-area-inset-left,0px)) 40px max(4vw,16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 12px}
 .logo{font:700 18px/1 Sora,sans-serif;letter-spacing:.12em;color:var(--ink);text-decoration:none}
-.etoiles{display:flex;gap:6px;flex-wrap:wrap}
-.pastille{font:600 13px/1 Sora,sans-serif;padding:7px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
-.pastille.on{border-color:var(--beam);color:var(--ink)}
-.pastille.fini{color:var(--or)}
-.jeu{display:grid;gap:16px}
-@media(min-width:960px){.jeu{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}.cote{position:sticky;top:12px}}
-.brief{background:linear-gradient(180deg,#1a2450,#141c3a);border:1px solid var(--line);border-radius:18px;padding:18px}
-.client{font:600 13px/1 Sora,sans-serif;color:var(--flux);margin:0 0 8px}
-h1{font:700 clamp(24px,3.2vw,34px)/1.1 Sora,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
-.brief p{margin:0;color:#cfd6f5;font-size:15.5px}
-.plateau{position:relative;margin-top:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1530,#0a0f22);overflow:hidden;height:clamp(360px,60vw,470px)}
-@media(min-width:960px){.plateau{height:clamp(470px,calc(100svh - 300px),560px)}}
-.plateau svg{position:absolute;inset:0;width:100%;height:100%;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.puce{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
-.plateau svg text{font-family:'Open Sans',sans-serif;paint-order:stroke;stroke:#0a0f22;stroke-width:4px}
-.plateau svg text.nu{stroke:none}
-.statut{position:absolute;left:14px;top:10px;right:14px;font:600 13px/1.3 Sora,sans-serif;color:var(--muted)}
-.cote{display:grid;gap:12px}
-.groupe{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
-.groupe h2{font:600 15px/1 Sora,sans-serif;margin:0 0 4px}
-.groupe .aide{font-size:13px;color:var(--muted);margin:0 0 10px}
-.puces{display:flex;flex-wrap:wrap;gap:8px}
-.puce{display:flex;align-items:center;gap:8px;padding:9px 12px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#0f1736;color:var(--ink);font:600 14px/1.25 'Open Sans',sans-serif;cursor:pointer;text-align:left;transition:transform .12s,border-color .12s,background .12s}
-.puce:hover{border-color:#4459a8}
-.puce:active{transform:scale(.97)}
-.puce[aria-pressed=true]{border-color:var(--beam);background:#1b2a6b;box-shadow:0 0 0 1px var(--beam) inset}
-.puce .ic{width:22px;height:22px;flex:0 0 auto}
-.puce small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.puce.bad{border-color:var(--ko);background:#3a1824}
-.puce.good{border-color:var(--ok);background:#123a2d}
-.actions{display:flex;gap:10px;flex-wrap:wrap}
-.btn{flex:1 1 auto;min-height:50px;padding:12px 18px;border-radius:14px;border:0;font:700 16px/1 Sora,sans-serif;cursor:pointer}
+.niveaux{display:flex;gap:6px}
+.niv{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:600 13px/1 Sora,sans-serif;background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.niv.on{border-color:var(--beam);color:#fff;background:#1c2a6c}
+.niv.fait{background:#2a2410;border-color:#6b5414;color:var(--or)}
+.jeu{display:grid;gap:14px}
+@media(min-width:960px){.jeu{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}}
+.mission{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#1a2450,#141c3a);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.blason{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:#22306a;color:var(--flux)}
+.blason svg{width:30px;height:30px}
+.ent{font:600 13px/1.2 Sora,sans-serif;color:var(--flux);margin:0 0 4px}
+h1{font:700 clamp(20px,2.6vw,27px)/1.2 Sora,sans-serif;letter-spacing:-.01em;margin:0}
+.plateau{position:relative;margin-top:12px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,#0e1530,#0a0f22);padding:16px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;min-height:330px;overflow:hidden}
+.plateau>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zone{position:relative;z-index:1;min-height:180px;border:2px dashed #2f3f80;border-radius:18px;padding:10px 8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:border-color .15s,background .15s,box-shadow .15s}
+.zone .titre{font:600 12px/1 Sora,sans-serif;color:var(--muted);text-align:center}
+.zone.vide .titre::after{content:" · glissez ici";color:#56649a}
+.zone.cible{border-color:var(--flux);background:rgba(87,227,255,.07)}
+.zone.survol{background:rgba(87,227,255,.16);box-shadow:0 0 0 4px rgba(87,227,255,.18)}
+.zone.room{border-style:solid;border-color:var(--beam);background:rgba(61,107,255,.10);box-shadow:0 0 30px -6px rgba(61,107,255,.6) inset}
+.zone.room .titre{color:#9db4ff}
+.coeur{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px}
+.noyau{width:clamp(78px,12vw,104px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7b9bff,#2141b8 70%);font:700 16px/1 Sora,sans-serif;box-shadow:0 0 0 10px rgba(61,107,255,.12),0 0 40px rgba(61,107,255,.5);border:2px dashed transparent;transition:box-shadow .15s,border-color .15s}
+.noyau.cible{border-color:var(--flux)}
+.noyau.survol{box-shadow:0 0 0 14px rgba(87,227,255,.25),0 0 50px rgba(87,227,255,.6)}
+.outils{display:flex;flex-direction:column;gap:6px;align-items:center;min-height:20px}
+.outil{font:600 12px/1.2 'Open Sans',sans-serif;padding:5px 9px;border-radius:999px;background:#1c2a6c;border:1px solid var(--beam);display:flex;gap:6px;align-items:center;white-space:nowrap}
+.outil svg{width:14px;height:14px}
+.jeton{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:12.5px;line-height:1.25;max-width:120px;animation:pose .35s ease-out}
+.jeton .rond{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#141d40;border:2px solid var(--flux);color:var(--flux)}
+.jeton.dst .rond{border-color:#9aa6cf;color:#cfd6f5}
+.jeton.recu .rond{border-color:var(--ok);color:var(--ok);box-shadow:0 0 0 5px rgba(61,220,151,.18)}
+.jeton svg{width:24px;height:24px}
+@keyframes pose{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.toast{margin-top:8px;min-height:46px;padding:11px 14px;border-radius:14px;border:1px solid transparent;font-size:14.5px;line-height:1.4;opacity:0;transition:opacity .2s}
+.toast.on{opacity:1;background:#3a1824;border-color:var(--ko)}
+.toast.on.bon{background:#123a2d;border-color:var(--ok)}
+.cote{display:grid;gap:12px;align-content:start}
+.bloc{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px}
+.bloc h2{font:600 15px/1.2 Sora,sans-serif;margin:0 0 4px}
+.aide{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+.bac{display:flex;flex-wrap:wrap;gap:10px}
+.carte{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:52px;border-radius:14px;background:#1a2552;border:1px solid #3a4a8c;color:var(--ink);font:600 14.5px/1.25 'Open Sans',sans-serif;cursor:grab;box-shadow:0 6px 16px -8px #000;transition:transform .12s,opacity .2s}
+.carte:hover{transform:translateY(-2px)}
+.carte.choisie{outline:2px solid var(--flux);outline-offset:2px}
+.carte.partie{opacity:0;pointer-events:none}
+.carte svg{width:22px;height:22px;flex:0 0 auto;color:var(--flux)}
+.fantome{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg) scale(1.06);box-shadow:0 18px 40px -10px #000;cursor:grabbing}
+.secoue{animation:secoue .4s}
+@keyframes secoue{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.btn{width:100%;min-height:50px;padding:12px 18px;border-radius:14px;border:0;font:700 16px/1 Sora,sans-serif;cursor:pointer}
 .go{background:var(--beam);color:#fff;box-shadow:0 10px 30px -10px var(--beam)}
-.go:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
-.refus{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.verdict{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--panel)}
-.verdict h3{font:700 20px/1.2 Sora,sans-serif;margin:0 0 6px}
-.verdict ul{margin:8px 0 0;padding-left:18px}
-.verdict li{margin:4px 0;font-size:15px}
-.verdict.ok{border-color:var(--ok)}
-.verdict.ko{border-color:var(--ko)}
-.phrase{margin-top:12px;padding:12px 14px;border-radius:12px;background:#0f1736;border-left:3px solid var(--flux);font-size:15px}
+.non{background:transparent;color:var(--ink);border:1px solid var(--ko);margin-top:10px}
+.bravo{border-color:var(--ok)}
+.bravo h2{font-size:20px}
+.stars{font-size:28px;letter-spacing:4px;color:var(--or);margin:4px 0 8px}
+.lecon{font-size:15px;margin:0 0 10px}
+.phrase{padding:12px 14px;border-radius:12px;background:#0f1736;border-left:3px solid var(--flux);font-size:15px;margin:0 0 12px}
 .phrase b{display:block;font:600 12px/1 Sora,sans-serif;color:var(--flux);margin-bottom:6px}
-.stars{font-size:26px;letter-spacing:4px;color:var(--or)}
-.fin{text-align:center;padding:30px 16px}
-.fin .gros{font:700 clamp(44px,8vw,72px)/1 Sora,sans-serif;color:var(--or);margin:8px 0}
-@media(prefers-reduced-motion:reduce){.puce{transition:none}}
+.voile{position:fixed;inset:0;z-index:40;display:grid;place-items:center;padding:16px;background:rgba(6,9,20,.78);backdrop-filter:blur(4px)}
+.intro{max-width:460px;background:linear-gradient(180deg,#1a2450,#121a36);border:1px solid var(--line);border-radius:22px;padding:24px}
+.intro h2{font:700 26px/1.15 Sora,sans-serif;margin:0 0 6px}
+.intro ol{margin:14px 0 18px;padding:0;list-style:none;display:grid;gap:10px}
+.intro li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px}
+.intro li b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--beam);font:700 14px/1 Sora,sans-serif}
+.fin{text-align:center}
+.gros{font:700 clamp(44px,8vw,68px)/1 Sora,sans-serif;color:var(--or);margin:10px 0}
+@media(max-width:959px){.cote{position:sticky;bottom:0;z-index:5;padding-bottom:env(safe-area-inset-bottom,0px)}#bloc-bac{box-shadow:0 -14px 30px -6px #060914}.wrap{padding-bottom:12px}}
+@media(max-width:560px){header{padding:2px 0 8px}.niv{width:26px;height:26px;font-size:12px}.mission{padding:10px 12px;gap:10px}.blason{width:40px;height:40px;border-radius:11px}.blason svg{width:22px;height:22px}h1{font-size:17px}.ent{font-size:11.5px}.plateau{min-height:0;margin-top:8px;padding:10px 6px;gap:6px}.zone{min-height:130px;padding:8px 4px}.noyau{width:70px;font-size:14px}.bloc{padding:10px 12px}.bloc h2{display:none}.aide{font-size:12.5px;margin-bottom:8px}.bac{gap:7px}.carte{min-height:44px;padding:8px 11px;font-size:13.5px;gap:8px}.carte svg{width:18px;height:18px}.toast{font-size:13.5px;padding:8px 12px;min-height:40px;margin-top:6px}.jeton{max-width:92px;font-size:11.5px}.jeton .rond{width:40px;height:40px}.outil{font-size:11px;white-space:normal;text-align:center}}
+@media(prefers-reduced-motion:reduce){.jeton,.secoue{animation:none}.toast{transition:none}}
 [hidden]{display:none!important}
 </style></head><body>
 <div class="wrap">
-  <header>
-    <a class="logo" href="/consultants/">BEAM</a>
-    <div class="etoiles" id="nav"></div>
-  </header>
-
-  <div class="jeu" id="jeu">
+  <header><a class="logo" href="/consultants/">BEAM</a><div class="niveaux" id="niveaux"></div></header>
+  <div class="jeu">
     <section>
-      <div class="brief">
-        <p class="client" id="client"></p>
-        <h1 id="titre"></h1>
-        <p id="brief"></p>
+      <div class="mission">
+        <div class="blason" id="blason"></div>
+        <div><p class="ent" id="ent"></p><h1 id="but"></h1></div>
       </div>
-      <div class="plateau" id="plateau" aria-label="Plateau de la mission">
-        <svg id="svg" role="img" aria-label="Schéma de la solution"></svg>
-        <div class="statut" id="statut"></div>
+      <div class="plateau" id="plateau">
+        <svg id="svg" aria-hidden="true"></svg>
+        <div class="zone vide" id="z-depart" data-zone="src"><span class="titre">Départ</span></div>
+        <div class="coeur"><div class="noyau" id="z-coeur" data-zone="outil">BEAM</div><div class="outils" id="outils"></div></div>
+        <div class="zone vide" id="z-arrivee" data-zone="dst"><span class="titre" id="t-arrivee">Arrivée</span></div>
       </div>
+      <div class="toast" id="toast" role="status"></div>
     </section>
-
     <aside class="cote">
-      <div class="groupe"><h2>1. D'où partent les données ?</h2><p class="aide">Choisissez la source.</p><div class="puces" id="g-src"></div></div>
-      <div class="groupe"><h2>2. Ce que BEAM fait</h2><p class="aide">Une ou plusieurs fonctions.</p><div class="puces" id="g-moy"></div></div>
-      <div class="groupe"><h2>3. Où vont-elles ?</h2><p class="aide">Toutes les destinations utiles.</p><div class="puces" id="g-dst"></div></div>
-      <div class="actions">
-        <button class="btn refus" id="refus" type="button">Pas un cas BEAM</button>
-        <button class="btn go" id="go" type="button" disabled>Lancer la mission</button>
+      <div class="bloc" id="bloc-bac">
+        <h2>Vos cartes</h2>
+        <p class="aide" id="aide">Glissez chaque carte utile au bon endroit. Attention, certaines sont des pièges.</p>
+        <div class="bac" id="bac"></div>
+        <button class="btn non" id="btn-non" type="button" hidden>Ce n'est pas pour BEAM</button>
       </div>
-      <div id="verdict" aria-live="polite"></div>
+      <div class="bloc bravo" id="bravo" hidden aria-live="polite"></div>
     </aside>
   </div>
-
-  <section class="brief fin" id="fin" hidden>
-    <p class="client">Formation terminée</p>
-    <h1>Toutes les missions sont faites</h1>
-    <div class="gros" id="total"></div>
-    <p id="rang"></p>
-    <div class="actions" style="max-width:420px;margin:18px auto 0"><button class="btn go" id="rejouer" type="button">Rejouer</button></div>
-  </section>
 </div>
-
+<div class="voile" id="voile">
+  <div class="intro">
+    <h2>Mission Control</h2>
+    <p style="margin:0;color:#cfd6f5">Une entreprise a des données à faire circuler. Votre rôle : brancher la bonne solution BEAM.</p>
+    <ol>
+      <li><b>1</b><span>Lisez l'objectif en haut.</span></li>
+      <li><b>2</b><span>Glissez les cartes au doigt : <strong>Départ</strong> (d'où partent les données), <strong>BEAM</strong> (ce qu'il fait), <strong>Arrivée</strong> (qui les reçoit).</span></li>
+      <li><b>3</b><span>Quand tout est bien branché, les données partent. Évitez les cartes pièges : chaque erreur coûte une étoile.</span></li>
+    </ol>
+    <button class="btn go" id="jouer" type="button">Jouer</button>
+  </div>
+</div>
 <script>
 {
-/* ---------- Pictos (SVG simples) ---------- */
 const IC={
  usine:'<path d="M3 20V10l5 3V10l5 3V6h3l1 14z" fill="currentColor"/>',
  cloud:'<path d="M7 18h10a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.4A3.4 3.4 0 0 0 7 18z" fill="currentColor"/>',
@@ -120,203 +140,181 @@ const IC={
  drone:'<circle cx="5" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="19" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 8l3 4h4l3-4M10 12v4h4v-4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
  ia:'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z" fill="currentColor"/>',
  film:'<rect x="3" y="6" width="18" height="12" rx="2" fill="currentColor"/><path d="M3 10h18M7 6v12M17 6v12" stroke="#0b1020" stroke-width="1.4"/>',
- magasin:'<path d="M3 9l2-5h14l2 5zM5 9v11h14V9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 20v-6h4v6" stroke="currentColor" stroke-width="2"/>',
- multi:'<circle cx="5" cy="12" r="2.5" fill="currentColor"/><path d="M7 12h4M11 12l7-6M11 12h8M11 12l7 6" stroke="currentColor" stroke-width="2" fill="none"/>',
- un:'<circle cx="5" cy="12" r="2.5" fill="currentColor"/><path d="M7 12h12" stroke="currentColor" stroke-width="2"/><path d="M16 9l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ labo:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 16h10" stroke="currentColor" stroke-width="2"/>',
+ grue:'<path d="M5 21V5h2v16M7 5h13l-3 4M7 9h8v4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 21h8" stroke="currentColor" stroke-width="2"/>',
+ banque:'<path d="M3 9l9-5 9 5zM5 10v8M9 10v8M15 10v8M19 10v8M3 20h18" fill="none" stroke="currentColor" stroke-width="2"/>',
+ bouclier:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="currentColor"/>',
+ envoi:'<path d="M3 12h7l3-6h8M10 12h11M10 12l3 6h8" fill="none" stroke="currentColor" stroke-width="2"/>',
+ un:'<path d="M3 12h16M15 8l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2"/>',
  room:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><circle cx="9" cy="10" r="2" fill="currentColor"/><circle cx="15" cy="10" r="2" fill="currentColor"/><circle cx="12" cy="15" r="2" fill="currentColor"/>',
- studio:'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" fill="none"/>',
- webhook:'<path d="M8 17a4 4 0 1 1 3-6.7M16 17a4 4 0 1 1-1-7.9M12 7a4 4 0 1 1-3.5 6" fill="none" stroke="currentColor" stroke-width="2"/>',
- vpn:'<rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ horloge:'<circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 9v4l3 2M9 2h6" stroke="currentColor" stroke-width="2" fill="none"/>',
+ crochet:'<path d="M8 17a4 4 0 1 1 3-6.7M16 17a4 4 0 1 1-1-7.9M12 7a4 4 0 1 1-3.5 6" fill="none" stroke="currentColor" stroke-width="2"/>',
+ cadenas:'<rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
+ cle:'<circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12h9M18 12v3M21 12v2" stroke="currentColor" stroke-width="2"/>',
+ usb:'<rect x="8" y="2" width="8" height="8" fill="none" stroke="currentColor" stroke-width="2"/><rect x="6" y="10" width="12" height="12" rx="2" fill="currentColor"/>',
  synchro:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2-2a5 5 0 0 0-9 3M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2 2a5 5 0 0 0 9-3" fill="currentColor"/>',
- cdn:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/>'
+ main:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 11V4a1.5 1.5 0 0 1 3 0v7M14 11V6a1.5 1.5 0 0 1 3 0v8c0 4-3 7-6 7s-5-2-6-4l-2-4a1.5 1.5 0 0 1 2.5-1.5L8 13" fill="none" stroke="currentColor" stroke-width="1.8"/>'
 };
-const ic=(k,c)=>'<svg class="ic" viewBox="0 0 24 24" style="color:'+(c||'currentColor')+'" aria-hidden="true">'+(IC[k]||'')+'</svg>';
+const svgI=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+(IC[k]||'')+'</svg>';
 
-/* ---------- Missions (règles tirées de la documentation BEAM) ---------- */
-const M=[
-{client:'Mission 1 · Industrie',titre:'Usine Volta : entraîner une IA',brief:"Les données de production sont sur les serveurs de l'usine (stockage MinIO). L'usine veut entraîner une IA chez un fournisseur de GPU, et partager ensuite les données avec 2 partenaires d'analyse, chacun avec ses propres droits.",
- src:[['minio','Serveurs de l\'usine','MinIO, compatible S3','usine'],['aws','Bucket AWS','dans le cloud','cloud']],
- moy:[['multi','Envoi unique, plusieurs destinations','un envoi, tous reçoivent','multi'],['room','Room','groupe privé, droits par canal','room'],['copie','Tout copier d\'abord dans AWS','étape intermédiaire','cloud'],['vpn','VPN pour les partenaires','accès au réseau','vpn']],
- dst:[['gpu','Fournisseur GPU','','gpu'],['pa','Partenaire A','','bureau'],['pb','Partenaire B','','bureau'],['public','Le grand public','','cdn']],
- bon:{src:['minio'],moy:['multi','room'],dst:['gpu','pa','pb']},
- pourquoi:{aws:"Les données sont sur les serveurs de l'usine, pas chez AWS : BEAM part de là où elles sont.",copie:"Inutile : MinIO est compatible S3, BEAM lit directement les serveurs de l'usine.",vpn:"Un VPN ouvre le réseau. La Room fait entrer les partenaires sur invitation, sans accès au réseau de l'usine.",public:"Personne n'a parlé de diffuser au grand public : BEAM n'est pas un CDN.",multi:"Il faut livrer plusieurs destinations d'un seul envoi.",room:"Les partenaires échangent avec des droits différents : c'est une Room.",gpu:"Le fournisseur GPU est la destination de l'entraînement.",pa:"Le partenaire A doit recevoir les données.",pb:"Le partenaire B doit recevoir les données.",minio:"La source, ce sont les serveurs de l'usine."},
- phrase:"« Vos données restent sur vos serveurs : BEAM les envoie en une fois à votre fournisseur GPU, et vos partenaires les reçoivent dans un espace privé, chacun avec ses droits. »"},
-{client:'Mission 2 · Médias',titre:'Studio Lumen : les images du soir',brief:"Chaque soir, un studio de post-production envoie 300 Go d'images à un monteur à Paris, un étalonneur à Montréal et le client à Londres. Aujourd'hui, quelqu'un lance tout à la main, l'un après l'autre.",
- src:[['bucket','Stockage cloud du studio','compatible S3','film'],['pc','Disque d\'un ordinateur portable','','perso']],
- moy:[['multi','Envoi unique, plusieurs destinations','','multi'],['studio','Studio : déclencheur chaque soir','automatique, avec historique','studio'],['trois','3 envois l\'un après l\'autre','','un'],['synchro','Outil de synchronisation de dossiers','','synchro']],
- dst:[['paris','Monteur · Paris','','perso'],['mtl','Étalonneur · Montréal','','perso'],['ldn','Client · Londres','','bureau'],['backup','Sauvegarde nocturne','','synchro']],
- bon:{src:['bucket'],moy:['multi','studio'],dst:['paris','mtl','ldn']},
- pourquoi:{pc:"Les images du soir sont dans le stockage du studio, pas sur un portable.",trois:"Trois envois successifs, c'est exactement ce qui fait perdre du temps : un seul envoi suffit.",synchro:"Synchroniser des dossiers, c'est le métier d'un outil de synchronisation, pas de BEAM.",backup:"La sauvegarde n'est pas un cas BEAM.",multi:"Les 3 destinations doivent recevoir d'un seul envoi.",studio:"« Chaque soir, sans y penser » : c'est un déclencheur Studio.",paris:"Le monteur doit recevoir.",mtl:"L'étalonneur doit recevoir.",ldn:"Le client doit recevoir.",bucket:"La source, c'est le stockage du studio."},
- phrase:"« Chaque soir, vos images partent toutes seules, en un seul envoi, vers Paris, Montréal et Londres, avec l'historique de chaque livraison. »"},
-{client:'Mission 3 · Assurance',titre:'Assurances Nordis : les sinistres',brief:"L'assureur fait travailler des experts, des garages et un prestataire de drones sur ses dossiers de sinistres. Chacun ne doit voir QUE sa partie. Un service d'IA (une simple adresse web) doit aussi analyser les photos.",
- src:[['dossiers','Dossiers de l\'assureur','stockage S3','bureau'],['mails','Boîtes e-mail des employés','','perso']],
- moy:[['room','Room','droits par canal, refusés par défaut','room'],['webhook','Service d\'IA en membre webhook','sans installer BEAM','webhook'],['comptes','Comptes sur le serveur de l\'assureur','','bureau'],['vpn','VPN pour tous','','vpn']],
- dst:[['experts','Experts','','perso'],['garages','Garages','','magasin'],['drones','Prestataire de drones','','drone'],['ia','Service d\'IA','','ia']],
- bon:{src:['dossiers'],moy:['room','webhook'],dst:['experts','garages','drones','ia']},
- pourquoi:{mails:"Les dossiers sont dans le stockage de l'assureur, pas dans les boîtes e-mail.",comptes:"Pas besoin de comptes chez l'assureur : les partenaires entrent dans la Room sur invitation.",vpn:"Un VPN donnerait accès à tout le réseau. La Room limite chacun à son canal.",room:"Plusieurs parties, chacune avec ses droits : c'est une Room.",webhook:"Une simple adresse web entre dans la Room comme membre webhook.",experts:"Les experts doivent recevoir leur partie.",garages:"Les garages doivent recevoir leur partie.",drones:"Le prestataire de drones doit recevoir sa partie.",ia:"Le service d'IA doit recevoir les photos.",dossiers:"La source, ce sont les dossiers de l'assureur."},
- phrase:"« Chaque intervenant entre sur invitation et ne voit que son canal ; votre IA analyse les photos dans le même espace, et vous savez qui a reçu quoi. »"},
-{client:'Mission 4 · Le piège',titre:'Banque Orion : la copie de nuit',brief:"Chaque nuit, la banque copie ses fichiers d'un bucket AWS à Paris vers un bucket AWS à Francfort. Le responsable informatique vous demande si BEAM peut l'aider.",
- piege:true,
- src:[['awsp','AWS Paris','','cloud']],
- moy:[['multi','Envoi unique, plusieurs destinations','','multi'],['room','Room','','room'],['studio','Studio chaque nuit','','studio']],
- dst:[['awsf','AWS Francfort','','cloud']],
- bon:{src:[],moy:[],dst:[]},
- pourquoi:{},
- phrase:"« Pour cette copie, la réplication d'AWS le fait déjà. Parlons plutôt des données que vous échangez avec vos partenaires ou vos autres clouds : c'est là que BEAM vous fera gagner. »"}
+/* Chaque niveau apprend UNE chose. Règles tirées de la documentation BEAM. */
+const N=[
+{ent:'Usine Volta · industrie',blason:'usine',but:"Envoyez les données de l'usine au fournisseur de GPU qui va entraîner son IA.",
+ cartes:[['usine','Serveurs de l\'usine','usine','src'],['gpu','Fournisseur GPU','gpu','dst'],['transfert','Transfert BEAM','un','outil'],
+  ['usb','Clé USB','usb','piege',"Des téraoctets sur clé USB ? BEAM lit directement les serveurs de l'usine."]],
+ lecon:"BEAM part de là où sont les données, même sur les serveurs de l'entreprise (stockage compatible S3).",
+ phrase:"« Vos données restent sur vos serveurs : BEAM les envoie directement à votre fournisseur GPU. »"},
+{ent:'Studio Lumen · post-production',blason:'film',but:"Envoyez les images du soir au monteur, à l'étalonneur et au client, en même temps.",
+ cartes:[['stock','Stockage du studio','film','src'],['paris','Monteur · Paris','perso','dst'],['mtl','Étalonneur · Montréal','perso','dst'],['ldn','Client · Londres','bureau','dst'],
+  ['multi','Envoi unique, toutes destinations','envoi','outil'],
+  ['trois','3 envois l\'un après l\'autre','un','piege',"Trois envois à la suite, c'est ce qui fait perdre du temps. Un seul envoi suffit pour les 3."],
+  ['synchro','Outil de synchro','synchro','piege',"Synchroniser des dossiers, c'est le métier d'un autre outil, pas de BEAM."]],
+ lecon:"Un seul envoi, et toutes les destinations reçoivent.",
+ phrase:"« Vos images partent une seule fois et arrivent à Paris, Montréal et Londres en même temps. »"},
+{ent:'Assurances Nordis · assurance',blason:'bouclier',but:"Faites travailler experts, garages et drones sur les sinistres. Chacun ne doit voir que sa partie.",
+ cartes:[['dossiers','Dossiers de l\'assureur','bouclier','src'],['experts','Experts','perso','dst'],['garages','Garages','bureau','dst'],['drones','Prestataire drones','drone','dst'],
+  ['room','Room','room','outil'],
+  ['vpn','VPN pour tous','cadenas','piege',"Un VPN ouvre tout le réseau. La Room fait entrer chacun sur invitation, limité à son canal."],
+  ['comptes','Comptes sur le serveur','cle','piege',"Pas besoin de comptes chez l'assureur : les partenaires entrent dans la Room sur invitation."]],
+ lecon:"Plusieurs parties, chacune avec ses droits : c'est une Room. Les droits sont refusés par défaut.",
+ phrase:"« Chaque intervenant entre sur invitation et ne voit que son canal, et vous savez qui a reçu quoi. »"},
+{ent:'Laboratoires Kestrel · pharmacie',blason:'labo',but:"Chaque nuit, envoyez les résultats du labo aux 2 centres de recherche, sans que personne ne lance rien.",
+ cartes:[['labo','Serveur du labo','labo','src'],['ca','Centre de recherche A','bureau','dst'],['cb','Centre de recherche B','bureau','dst'],
+  ['multi','Envoi unique, toutes destinations','envoi','outil'],['studio','Studio : chaque nuit','horloge','outil'],
+  ['main','Un employé lance à la main','main','piege',"« Sans que personne ne lance rien » : c'est le rôle d'un déclencheur Studio."],
+  ['backup','Sauvegarde nocturne','synchro','piege',"La sauvegarde n'est pas un cas BEAM : ici on livre des résultats à des partenaires."]],
+ lecon:"Studio enchaîne et déclenche les envois tout seul, avec un historique.",
+ phrase:"« Chaque nuit, vos résultats partent tout seuls vers les deux centres, avec l'historique de chaque livraison. »"},
+{ent:'Atlas Construction · BTP',blason:'grue',but:"Partagez les photos de chantier avec l'architecte et faites-les analyser par votre IA, qui n'est qu'une adresse web.",
+ cartes:[['photos','Photos de chantier','grue','src'],['archi','Architecte','perso','dst'],['ia','IA d\'analyse','ia','dst'],
+  ['room','Room','room','outil'],['webhook','IA en membre webhook','crochet','outil'],
+  ['installer','Installer BEAM sur l\'IA','usb','piege',"Pas besoin : une simple adresse web entre dans la Room comme membre webhook."],
+  ['cles','Donner les clés de stockage','cle','piege',"Jamais : les clés restent chez l'entreprise."]],
+ lecon:"N'importe quel service web peut entrer dans une Room comme membre webhook, sans rien installer.",
+ phrase:"« Votre IA analyse les photos dans le même espace privé que votre architecte, sans rien installer. »"},
+{ent:'Banque Orion · finance',blason:'banque',but:"Chaque nuit, la banque copie ses fichiers d'AWS Paris vers AWS Francfort. BEAM est-il utile ici ?",piege:true,
+ depart:['awsp','AWS Paris','cloud'],arrivee:[['awsf','AWS Francfort','cloud']],
+ cartes:[['multi','Envoi unique','envoi','faux',"Regardez bien : c'est le même fournisseur. Sa propre réplication fait déjà cette copie."],
+  ['room','Room','room','faux',"Personne d'autre n'est concerné : pas besoin de Room. Et c'est le même fournisseur."],
+  ['studio','Studio chaque nuit','horloge','faux',"Même fournisseur, même copie chaque nuit : AWS le fait déjà avec sa réplication."]],
+ lecon:"Une copie chez le même fournisseur, sa réplication la fait déjà. Savoir dire non rend crédible.",
+ phrase:"« Cette copie, AWS la fait déjà. Parlons plutôt des données que vous échangez avec vos partenaires ou vos autres clouds. »"}
 ];
 
-/* ---------- État ---------- */
 const $=id=>document.getElementById(id);
-let etat=null, mi=0, sel, essais, etoiles=Array(M.length).fill(null), anim=null;
-const NS='http://www.w3.org/2000/svg';
+let ni=0, erreurs=0, poses, etoiles=Array(N.length).fill(0), choisie=null, fini=false, anim=null;
 
-function nav(){
-  $('nav').innerHTML='';
-  M.forEach((m,i)=>{const b=document.createElement('span');b.className='pastille'+(i===mi?' on':'')+(etoiles[i]!=null?' fini':'');b.textContent=(i+1)+(etoiles[i]!=null?' '+'★'.repeat(etoiles[i]):'');$('nav').append(b);});
-}
+function nav(){ $('niveaux').innerHTML=N.map((_,i)=>'<span class="niv'+(i===ni?' on':'')+(etoiles[i]?' fait':'')+'">'+(i+1)+'</span>').join(''); }
+function besoin(){ const n=N[ni]; return n.cartes.filter(c=>c[3]==='src'||c[3]==='dst'||c[3]==='outil'); }
+
 function charger(i){
-  etat=null; mi=i; sel={src:new Set(),moy:new Set(),dst:new Set()}; essais=0;
-  const m=M[i]; $('client').textContent=m.client; $('titre').textContent=m.titre; $('brief').textContent=m.brief;
-  [['src','g-src'],['moy','g-moy'],['dst','g-dst']].forEach(([k,id])=>{
-    const g=$(id); g.innerHTML='';
-    m[k].forEach(([cle,lab,sous,pic])=>{
-      const b=document.createElement('button'); b.type='button'; b.className='puce'; b.dataset.k=k; b.dataset.v=cle; b.setAttribute('aria-pressed','false');
-      b.innerHTML=ic(pic); const t=document.createElement('span'); t.textContent=lab; if(sous){const s=document.createElement('small');s.textContent=sous;t.append(s);} b.append(t);
-      b.onclick=()=>{ if(k==='src'){sel.src.clear(); g.querySelectorAll('.puce').forEach(x=>x.setAttribute('aria-pressed','false'));}
-        sel[k].has(cle)?sel[k].delete(cle):sel[k].add(cle); b.setAttribute('aria-pressed',String(sel[k].has(cle))); nettoie(); dessiner(); };
-      g.append(b);
-    });
+  ni=i; erreurs=0; poses=new Set(); choisie=null; fini=false; if(anim){cancelAnimationFrame(anim);anim=null;}
+  const n=N[i];
+  $('blason').innerHTML=svgI(n.blason); $('ent').textContent='Niveau '+(i+1)+' · '+n.ent; $('but').textContent=n.but;
+  ['z-depart','z-arrivee'].forEach(z=>{const e=$(z); e.querySelectorAll('.jeton').forEach(j=>j.remove()); e.classList.add('vide'); e.classList.remove('room');});
+  $('outils').innerHTML=''; $('t-arrivee').textContent='Arrivée'; $('svg').innerHTML='';
+  $('bravo').hidden=true; $('bloc-bac').hidden=false; $('btn-non').hidden=!n.piege;
+  $('aide').textContent=n.piege?"Placez une carte sur BEAM… ou décidez que BEAM n'a rien à faire ici.":"Glissez chaque carte utile au bon endroit. Attention, certaines sont des pièges.";
+  if(n.piege){ poser({id:n.depart[0],lab:n.depart[1],ic:n.depart[2],t:'src'},true); n.arrivee.forEach(a=>poser({id:a[0],lab:a[1],ic:a[2],t:'dst'},true)); }
+  const bac=$('bac'); bac.innerHTML='';
+  const ordre=n.cartes.map((c,k)=>({c,r:(k*7919+i*31)%97})).sort((a,b)=>a.r-b.r).map(x=>x.c);
+  ordre.forEach(c=>{ const b=document.createElement('div'); b.className='carte'; b.tabIndex=0; b.setAttribute('role','button');
+    b.dataset.id=c[0]; b.innerHTML=svgI(c[2]); const s=document.createElement('span'); s.textContent=c[1]; b.append(s); brancher(b,c); bac.append(b); });
+  nav(); traits();
+}
+
+/* ---------- Glisser au doigt (souris et tactile), ou toucher puis toucher la zone ---------- */
+const zones=()=>[$('z-depart'),$('z-coeur'),$('z-arrivee')];
+function zoneSous(x,y){ const e=document.elementFromPoint(x,y); return e&&(e.closest('#z-depart,#z-arrivee,#z-coeur')); }
+function brancher(el,c){
+  let f=null,x0=0,y0=0,bouge=false;
+  el.addEventListener('pointerdown',e=>{ if(fini)return; x0=e.clientX;y0=e.clientY;bouge=false; el.setPointerCapture(e.pointerId); });
+  el.addEventListener('pointermove',e=>{
+    if(!el.hasPointerCapture(e.pointerId))return;
+    if(!bouge&&Math.hypot(e.clientX-x0,e.clientY-y0)>8){ bouge=true; f=el.cloneNode(true); f.classList.add('fantome'); document.body.append(f); el.classList.add('partie'); zones().forEach(z=>z.classList.add('cible')); }
+    if(bouge){ f.style.left=e.clientX+'px'; f.style.top=e.clientY+'px'; const z=zoneSous(e.clientX,e.clientY); zones().forEach(q=>q.classList.toggle('survol',q===z)); }
   });
-  $('verdict').innerHTML=''; $('jeu').hidden=false; $('fin').hidden=true; nav(); dessiner(); window.scrollTo({top:0,behavior:'smooth'});
-}
-function nettoie(){ etat=null; document.querySelectorAll('.puce').forEach(p=>p.classList.remove('bad','good')); $('verdict').innerHTML=''; $('go').disabled=!(sel.src.size&&sel.moy.size&&sel.dst.size); }
-
-/* ---------- Plateau ---------- */
-function el(t,a,parent){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.append(e);return e;}
-function geo(){
-  const s=$('svg'),W=s.clientWidth,H=s.clientHeight,m=M[mi];
-  const dst=m.dst.filter(d=>sel.dst.has(d[0])), src=m.src.filter(d=>sel.src.has(d[0]));
-  const etroit=W<560, cx=W*0.48, cy=H*0.5, R=Math.min(W,H)*(etroit?0.1:0.11);
-  const xs=etroit?56:Math.max(70,W*0.12), xd=W-(etroit?60:Math.max(80,W*0.13));
-  const y0=H*0.2, hh=H*0.62, pos=(n,i)=>y0+(n<=1?hh/2:i*hh/(n-1));
-  return {etroit,W,H,cx,cy,R,src:src.map((d,i)=>({d,x:xs,y:src.length===1?cy:pos(src.length,i)})),dst:dst.map((d,i)=>({d,x:xd,y:pos(dst.length,i)}))};
-}
-function lignes(txt,max){const m=txt.split(' '),out=[''];m.forEach(w=>{const l=out[out.length-1];if((l+' '+w).trim().length>max&&l)out.push(w);else out[out.length-1]=(l+' '+w).trim();});return out.slice(0,2);}
-function noeud(g,x,y,d,coul,etroit){
-  const gr=el('g',{transform:`translate(${x},${y})`},g);
-  el('circle',{r:etroit?20:24,fill:'#141d40',stroke:coul,'stroke-width':2},gr);
-  const ico=el('g',{transform:'translate(-12,-12)',color:coul},gr); ico.innerHTML=IC[d[3]]||'';
-  lignes(d[1].replace(' · ',' '),etroit?13:18).forEach((l,i)=>{const t=el('text',{y:(etroit?36:42)+i*15,'text-anchor':'middle','font-size':etroit?11.5:13,fill:'#dfe5ff'},gr); t.textContent=l;});
-  return gr;
-}
-function dessiner(){
-  if(anim){cancelAnimationFrame(anim);anim=null;}
-  const s=$('svg'); s.innerHTML=''; const G=geo(); const m=M[mi];
-  const defs=el('defs',{},s);
-  const rg=el('radialGradient',{id:'coeur'},defs); el('stop',{offset:'0','stop-color':'#5f86ff'},rg); el('stop',{offset:'1','stop-color':'#2141b8'},rg);
-  /* grille de fond */
-  const grid=el('g',{opacity:.35},s);
-  for(let x=0;x<G.W;x+=32) el('line',{x1:x,y1:0,x2:x,y2:G.H,stroke:'#1a2550'},grid);
-  for(let y=0;y<G.H;y+=32) el('line',{x1:0,y1:y,x2:G.W,y2:y,stroke:'#1a2550'},grid);
-  const fils=el('g',{},s);
-  G.src.forEach(n=>el('path',{d:`M${n.x+24},${n.y} C${(n.x+G.cx)/2},${n.y} ${(n.x+G.cx)/2},${G.cy} ${G.cx-G.R},${G.cy}`,fill:'none',stroke:'#2c3d86','stroke-width':2},fils));
-  G.dst.forEach(n=>el('path',{d:`M${G.cx+G.R},${G.cy} C${(n.x+G.cx)/2},${G.cy} ${(n.x+G.cx)/2},${n.y} ${n.x-24},${n.y}`,fill:'none',stroke:'#2c3d86','stroke-width':2},fils));
-  /* Room : bulle autour des destinations */
-  if(sel.moy.has('room')&&G.dst.length){const ys=G.dst.map(n=>n.y);const y0=Math.min(...ys)-40,y1=Math.max(...ys)+(G.etroit?52:58);
-    const lw=Math.min(124,(G.W-G.dst[0].x)*2-10);
-    el('rect',{x:G.dst[0].x-lw/2,y:y0,width:lw,height:y1-y0,rx:lw/2,fill:'rgba(61,107,255,.08)',stroke:'#3d6bff','stroke-dasharray':'5 5'},s);
-    const t=el('text',{x:G.dst[0].x,y:y0-8,'text-anchor':'middle','font-size':12,fill:'#8fa8ff'},s);t.textContent='Room privée';}
-  /* cœur BEAM */
-  const c=el('g',{transform:`translate(${G.cx},${G.cy})`},s);
-  el('circle',{r:G.R+16,fill:'none',stroke:'#3d6bff',opacity:.25,'stroke-width':1},c);
-  el('circle',{r:G.R,fill:'url(#coeur)'},c);
-  const tb=el('text',{class:'nu','text-anchor':'middle',y:5,'font-size':15,'font-weight':700,fill:'#fff',style:'font-family:Sora'},c);tb.textContent='BEAM';
-  const labs=m.moy.filter(x=>sel.moy.has(x[0])).map(x=>x[1]);
-  labs.forEach((l,i)=>{const t=el('text',{'text-anchor':'middle',y:G.R+30+i*17,'font-size':12,fill:'#b9c6ff'},c);t.textContent=G.etroit&&l.length>22?l.slice(0,20)+'…':(l.length>30?l.slice(0,28)+'…':l);});
-  if(sel.moy.has('studio')){const st=el('g',{transform:`translate(${G.R*0.8},${-G.R*0.8})`},c);el('circle',{r:13,fill:'#ffc24b'},st);const i2=el('g',{transform:'translate(-9,-9) scale(.75)',color:'#0b1020'},st);i2.innerHTML=IC.studio;}
-  G.src.forEach(n=>noeud(s,n.x,n.y,n.d,'#57e3ff',G.etroit));
-  G.dst.forEach(n=>noeud(s,n.x,n.y,n.d,'#9aa6cf',G.etroit));
-  if(etat) G.dst.forEach(n=>el('circle',{cx:n.x,cy:n.y,r:G.etroit?25:29,fill:'none',stroke:etat==='ok'?'#3ddc97':'#ff6b5b','stroke-width':3},s));
-  $('statut').textContent = etat==='ok'?'Livré : chaque destination a bien reçu.':etat==='ko'?'Livraison incorrecte : regardez le verdict.':(!G.src.length&&!G.dst.length ? 'Choisissez la source, ce que fait BEAM et les destinations, puis lancez la mission.' : '');
-}
-
-/* ---------- Animation : morceaux de données ---------- */
-function lancerAnim(ok,sequentiel,fini){
-  const s=$('svg'),G=geo(); if(!G.src.length){fini();return;}
-  const reduit=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const pts=[],N=reduit?1:6,src=G.src[0];
-  const bez=(p0,p1,p2,p3,t)=>{const u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3;};
-  const seg1=t=>({x:bez(src.x+24,(src.x+G.cx)/2,(src.x+G.cx)/2,G.cx-G.R,t),y:bez(src.y,src.y,G.cy,G.cy,t)});
-  const seg2=(n,t)=>({x:bez(G.cx+G.R,(n.x+G.cx)/2,(n.x+G.cx)/2,n.x-24,t),y:bez(G.cy,G.cy,n.y,n.y,t)});
-  const g=el('g',{},s);
-  for(let k=0;k<N;k++) G.dst.forEach((n,j)=>{const c=el('circle',{r:4.5,fill:ok?'#57e3ff':'#ff6b5b'},g);pts.push({c,n,j,k});});
-  const T=reduit?400:2200, slot=sequentiel?T:0, total=T+slot*(G.dst.length-1);
-  const t0=performance.now();
-  $('statut').textContent=sequentiel?'Un envoi après l\'autre… c\'est long.':(G.dst.length>1?'1 envoi → '+G.dst.length+' destinations, en parallèle':'Transfert en cours…');
-  const pas=now=>{
-    const e=now-t0;
-    pts.forEach(p=>{
-      const st=(sequentiel?p.j*slot:0)+p.k*(T*0.06); let t=(e-st)/T;
-      if(t<0||t>1){p.c.setAttribute('opacity',t>1?0:0);return;}
-      p.c.setAttribute('opacity',1);
-      const q=t<0.45?seg1(t/0.45):seg2(p.n,(t-0.45)/0.55); p.c.setAttribute('cx',q.x); p.c.setAttribute('cy',q.y);
-    });
-    if(e<total+T*0.4) anim=requestAnimationFrame(pas); else {anim=null; g.remove();
-      etat=ok?'ok':'ko'; dessiner();
-      fini();}
+  const fin=e=>{ if(!el.hasPointerCapture(e.pointerId))return; el.releasePointerCapture(e.pointerId);
+    zones().forEach(q=>q.classList.remove('cible','survol'));
+    if(bouge){ f.remove(); f=null; const z=zoneSous(e.clientX,e.clientY); el.classList.remove('partie'); if(z) deposer(el,c,z); }
+    else { document.querySelectorAll('.carte.choisie').forEach(q=>q.classList.remove('choisie')); choisie={el,c}; el.classList.add('choisie'); zones().forEach(q=>q.classList.add('cible')); }
   };
+  el.addEventListener('pointerup',fin); el.addEventListener('pointercancel',e=>{ if(f){f.remove();f=null;} el.classList.remove('partie'); zones().forEach(q=>q.classList.remove('cible','survol')); });
+  el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); choisie={el,c}; el.classList.add('choisie'); zones().forEach(q=>q.classList.add('cible')); }});
+}
+zones().forEach(z=>{ z.tabIndex=0; z.addEventListener('click',()=>{ if(choisie){ const {el,c}=choisie; el.classList.remove('choisie'); choisie=null; zones().forEach(q=>q.classList.remove('cible')); deposer(el,c,z); } }); z.addEventListener('keydown',e=>{ if(e.key==='Enter') z.click(); }); });
+
+/* ---------- Règles ---------- */
+const NOM={src:'Départ',dst:'Arrivée',outil:'BEAM'};
+function deposer(el,c,z){
+  const type=c[3], zt=z.dataset.zone;
+  if(type==='piege'||type==='faux'){ erreurs++; el.classList.add('secoue'); setTimeout(()=>el.classList.remove('secoue'),400); return dire(c[4]); }
+  if(type!==zt){ el.classList.add('secoue'); setTimeout(()=>el.classList.remove('secoue'),400);
+    return dire(type==='src'?"Cette carte, c'est d'où partent les données : glissez-la sur Départ.":type==='dst'?"Cette carte reçoit les données : glissez-la sur Arrivée.":"C'est une fonction de BEAM : glissez-la sur le cœur BEAM."); }
+  el.remove(); poser({id:c[0],lab:c[1],ic:c[2],t:type});
+  dire(type==='outil'?'BEAM : '+c[1]+'.':(type==='src'?'Départ branché.':c[1]+' branché.'),true);
+  if(besoin().every(b=>poses.has(b[0]))) reussir();
+}
+function poser(p,initial){
+  poses.add(p.id);
+  if(p.t==='outil'){ const o=document.createElement('div'); o.className='outil'; o.innerHTML=svgI(p.ic); const s=document.createElement('span'); s.textContent=p.lab; o.append(s); $('outils').append(o);
+    if(p.id==='room'){ $('z-arrivee').classList.add('room'); $('t-arrivee').textContent='Room privée'; } }
+  else { const z=$(p.t==='src'?'z-depart':'z-arrivee'); z.classList.remove('vide'); const j=document.createElement('div'); j.className='jeton '+p.t; j.dataset.id=p.id;
+    const r=document.createElement('div'); r.className='rond'; r.innerHTML=svgI(p.ic); const s=document.createElement('span'); s.textContent=p.lab; j.append(r,s); z.append(j); }
+  requestAnimationFrame(traits);
+}
+let tt; function dire(t,bon){ const e=$('toast'); e.textContent=t; e.className='toast on'+(bon?' bon':''); clearTimeout(tt); tt=setTimeout(()=>e.className='toast',bon?1400:3200); }
+
+/* ---------- Fils et données qui circulent ---------- */
+function centre(el,base){ const r=el.getBoundingClientRect(); return {x:r.left+r.width/2-base.left,y:r.top+r.height/2-base.top}; }
+function geo(){ const p=$('plateau'),b=p.getBoundingClientRect(); const c=centre($('z-coeur'),b);
+  const src=[...$('z-depart').querySelectorAll('.jeton .rond')].map(e=>centre(e,b)); const dst=[...$('z-arrivee').querySelectorAll('.jeton .rond')].map(e=>centre(e,b));
+  return {c,src,dst,W:b.width,H:b.height}; }
+function traits(){ const s=$('svg'),G=geo(); if(anim)return; s.setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
+  let h=''; G.src.forEach(a=>h+=`<path d="M${a.x},${a.y} C${(a.x+G.c.x)/2},${a.y} ${(a.x+G.c.x)/2},${G.c.y} ${G.c.x},${G.c.y}" fill="none" stroke="#2c3d86" stroke-width="2.5"/>`);
+  G.dst.forEach(a=>h+=`<path d="M${G.c.x},${G.c.y} C${(a.x+G.c.x)/2},${G.c.y} ${(a.x+G.c.x)/2},${a.y} ${a.x},${a.y}" fill="none" stroke="#2c3d86" stroke-width="2.5"/>`);
+  s.innerHTML=h; }
+function couler(fin){
+  const s=$('svg'),G=geo(); traits(); if(!G.src.length){fin();return;}
+  const red=matchMedia('(prefers-reduced-motion: reduce)').matches, a=G.src[0], NB=red?1:7, T=red?300:1900;
+  const bz=(p0,p1,p2,p3,t)=>{const u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3;};
+  const g=document.createElementNS('http://www.w3.org/2000/svg','g'); s.append(g); const pts=[];
+  for(let k=0;k<NB;k++) G.dst.forEach((d,j)=>{ const r=document.createElementNS('http://www.w3.org/2000/svg','rect'); r.setAttribute('width',9);r.setAttribute('height',9);r.setAttribute('rx',2);r.setAttribute('fill','#57e3ff'); g.append(r); pts.push({r,d,k}); });
+  const t0=performance.now();
+  const pas=now=>{ const e=now-t0;
+    pts.forEach(p=>{ const t=(e-p.k*T*0.09)/T; if(t<0||t>1){p.r.setAttribute('opacity',0);return;} p.r.setAttribute('opacity',1);
+      let x,y; if(t<.45){const u=t/.45;x=bz(a.x,(a.x+G.c.x)/2,(a.x+G.c.x)/2,G.c.x,u);y=bz(a.y,a.y,G.c.y,G.c.y,u);}else{const u=(t-.45)/.55;x=bz(G.c.x,(p.d.x+G.c.x)/2,(p.d.x+G.c.x)/2,p.d.x,u);y=bz(G.c.y,G.c.y,p.d.y,p.d.y,u);} p.r.setAttribute('x',x-4.5);p.r.setAttribute('y',y-4.5); });
+    if(e<T*(1+NB*0.09)){ anim=requestAnimationFrame(pas); } else { anim=null; g.remove(); fin(); } };
   anim=requestAnimationFrame(pas);
 }
-
-/* ---------- Jugement ---------- */
-function juger(refus){
-  const m=M[mi]; essais++;
-  const fautes=[],oublis=[];
-  if(m.piege){
-    if(refus){ return verdict(true,[],[],"Bien vu : copier d'une région AWS à une autre, la réplication d'AWS le fait déjà. BEAM n'apporte rien ici."); }
-    return verdict(false,["Piège : une copie chez le même fournisseur, sa propre réplication la fait déjà. Il fallait répondre « Pas un cas BEAM »."],[]);
-  }
-  if(refus) return verdict(false,["Ce cas est bien un cas BEAM : relisez le besoin."],[]);
-  ['src','moy','dst'].forEach(k=>{
-    sel[k].forEach(v=>{ if(!m.bon[k].includes(v)) fautes.push([k,v]); });
-    m.bon[k].forEach(v=>{ if(!sel[k].has(v)) oublis.push([k,v]); });
-  });
-  document.querySelectorAll('.puce').forEach(p=>{const k=p.dataset.k,v=p.dataset.v;
-    if(sel[k].has(v)) p.classList.add(m.bon[k].includes(v)?'good':'bad');});
-  const ok=!fautes.length&&!oublis.length;
-  const seq=sel.moy.has('trois');
-  $('go').disabled=true;
-  lancerAnim(ok,seq,()=>{ verdict(ok,fautes.map(f=>m.pourquoi[f[1]]),oublis.map(o=>m.pourquoi[o[1]])); });
+function reussir(){
+  fini=true; $('btn-non').hidden=true;
+  setTimeout(()=>couler(()=>{ document.querySelectorAll('#z-arrivee .jeton').forEach(j=>j.classList.add('recu')); bravo(); }),350);
 }
-function verdict(ok,fautes,oublis,msgOk){
-  const m=M[mi], v=$('verdict'); v.innerHTML='';
-  const d=document.createElement('div'); d.className='verdict '+(ok?'ok':'ko');
-  const h=document.createElement('h3');
-  if(ok){ const st=Math.max(1,4-essais); etoiles[mi]=Math.max(etoiles[mi]||0,st);
-    h.textContent='Mission réussie'; d.append(h);
-    const s=document.createElement('div'); s.className='stars'; s.textContent='★'.repeat(st)+'☆'.repeat(3-st); d.append(s);
-    if(msgOk){const p=document.createElement('p');p.textContent=msgOk;d.append(p);}
-    const ph=document.createElement('div'); ph.className='phrase'; const b=document.createElement('b'); b.textContent='À dire au client'; ph.append(b,document.createTextNode(m.phrase)); d.append(ph);
-    const a=document.createElement('div'); a.className='actions'; a.style.marginTop='12px';
-    const nx=document.createElement('button'); nx.type='button'; nx.className='btn go'; nx.textContent=mi<M.length-1?'Mission suivante':'Voir mon résultat';
-    nx.onclick=()=> mi<M.length-1?charger(mi+1):finir(); a.append(nx); d.append(a);
-  } else {
-    h.textContent='Pas encore'; d.append(h);
-    const ul=document.createElement('ul'); [...fautes,...oublis].filter(Boolean).forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.append(li);}); d.append(ul);
-    const p=document.createElement('p'); p.style.margin='10px 0 0'; p.style.color='var(--muted)'; p.style.fontSize='14px'; p.textContent='Corrigez vos choix et relancez. Chaque essai en plus coûte une étoile.'; d.append(p);
-  }
-  v.append(d); nav(); v.scrollIntoView({behavior:'smooth',block:'nearest'});
+function bravo(){
+  const n=N[ni], st=Math.max(1,3-erreurs); etoiles[ni]=Math.max(etoiles[ni],st); nav();
+  const b=$('bravo'); b.innerHTML='';
+  const h=document.createElement('h2'); h.textContent=n.piege?'Bien vu : pas pour BEAM':'Données livrées !';
+  const s=document.createElement('div'); s.className='stars'; s.textContent='★'.repeat(st)+'☆'.repeat(3-st);
+  const l=document.createElement('p'); l.className='lecon'; l.textContent=n.lecon;
+  const ph=document.createElement('div'); ph.className='phrase'; const pb=document.createElement('b'); pb.textContent='À dire au client'; ph.append(pb,document.createTextNode(n.phrase));
+  const go=document.createElement('button'); go.className='btn go'; go.type='button'; go.textContent=ni<N.length-1?'Niveau suivant':'Voir mon score';
+  go.onclick=()=> ni<N.length-1?charger(ni+1):score();
+  b.append(h,s,l,ph,go); b.hidden=false; $('bloc-bac').hidden=true;
+  if(matchMedia('(max-width:959px)').matches) b.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function finir(){
-  const t=etoiles.reduce((a,b)=>a+(b||0),0), max=M.length*3;
-  $('total').textContent=t+' / '+max+' ★';
-  $('rang').textContent= t>=max-1?'Architecte BEAM : vous savez construire la solution.': t>=max-4?'Consultant confirmé : encore quelques réflexes à prendre.':'Apprenti : refaites les missions pour ancrer les bons réflexes.';
-  $('jeu').hidden=true; $('fin').hidden=false; nav();
+$('btn-non').onclick=()=>{ if(fini)return; fini=true; document.querySelectorAll('#z-arrivee .jeton').forEach(j=>j.classList.add('recu')); dire('Exact : la réplication du fournisseur fait déjà cette copie.',true); bravo(); };
+function score(){
+  const t=etoiles.reduce((a,b)=>a+b,0),max=N.length*3;
+  const b=$('bravo'); b.innerHTML=''; b.classList.add('fin');
+  const h=document.createElement('h2'); h.textContent='Mission Control terminé';
+  const g=document.createElement('div'); g.className='gros'; g.textContent=t+' / '+max+' ★';
+  const p=document.createElement('p'); p.className='lecon'; p.textContent= t>=max-1?'Architecte BEAM : vous savez brancher la bonne solution.': t>=max-5?'Consultant confirmé : encore quelques réflexes à prendre.':'Apprenti : rejouez pour ancrer les bons réflexes.';
+  const r=document.createElement('button'); r.className='btn go'; r.type='button'; r.textContent='Rejouer'; r.onclick=()=>{etoiles=Array(N.length).fill(0); b.classList.remove('fin'); charger(0);};
+  b.append(h,g,p,r);
 }
-$('go').onclick=()=>juger(false);
-$('refus').onclick=()=>juger(true);
-$('rejouer').onclick=()=>{etoiles=Array(M.length).fill(null);charger(0);};
-new ResizeObserver(()=>{ if(!anim) dessiner(); }).observe($('plateau'));
+$('jouer').onclick=()=>{ $('voile').hidden=true; };
+new ResizeObserver(()=>traits()).observe($('plateau'));
 charger(0);
 }
 </script>
