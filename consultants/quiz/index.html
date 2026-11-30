@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BEAM · Quiz consultant</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#14171c;--muted:#5b6270;--line:#e3e6ea;--surface:#f4f5f7;--card:#fff;--brand:#2350d8;--brand-soft:#e6ecfd;--ok:#1a7f4b;--ok-soft:#e5f4ec;--danger:#c43d2e;--danger-soft:#fbeae7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/24px 'Open Sans',Arial,sans-serif}
+main{width:min(680px,100%);margin:0 auto;padding:16px 16px 48px}
+.brand{display:flex;align-items:center;gap:10px;margin:8px 4px 18px;color:var(--ink);text-decoration:none;font:600 20px/1 'Open Sans',Arial,sans-serif;letter-spacing:.14em}
+.card{background:var(--card);border-radius:16px;padding:22px 20px;margin:0 0 14px;box-shadow:0 12px 32px -20px rgba(20,23,28,.35)}
+h1{font-size:26px;line-height:34px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+label.champ{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;color:var(--ink);background:#fff}
+input[type=text]:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
+.num{display:inline-block;min-width:28px;height:28px;line-height:28px;text-align:center;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px;margin:0 10px 0 0}
+.q h2{display:flex;align-items:flex-start;font-size:16px;line-height:24px;margin:0 0 12px;font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin:0 0 8px;cursor:pointer;font-size:15px;line-height:22px}
+.opt:hover{border-color:#c9cfd8}
+.opt input{width:18px;height:18px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--brand)}
+.opt b{flex:0 0 auto}
+.opt.choisi{border-color:var(--brand);background:var(--brand-soft)}
+.opt.juste{border-color:var(--ok);background:var(--ok-soft)}
+.opt.faux{border-color:var(--danger);background:var(--danger-soft)}
+.expl{font-size:14px;color:var(--muted);margin:4px 0 0;border-left:3px solid var(--line);padding:2px 0 2px 10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.barre{position:sticky;bottom:0;background:linear-gradient(transparent,var(--surface) 30%);padding:18px 0 12px}
+.progres{font-size:14px;color:var(--muted);margin:0 0 8px}
+button{display:block;width:100%;padding:14px 16px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 16px/22px 'Open Sans',Arial,sans-serif;cursor:pointer}
+button[disabled]{opacity:.45;cursor:not-allowed}
+.msg{font-size:15px;margin:10px 0 0}
+.msg.err{color:var(--danger)}
+.resultat{text-align:center}
+.score{font-size:56px;line-height:64px;font-weight:700;margin:6px 0}
+.niveau{font-size:18px;font-weight:600;margin:0 0 6px}
+[hidden]{display:none!important}
+</style></head><body>
+<main>
+  <a class="brand" href="/">BEAM</a>
+
+  <section class="card">
+    <h1>Quiz consultant BEAM</h1>
+    <p class="sub">15 cas d'entreprises. Choisissez une réponse par question : votre note et la correction s'affichent à la fin. Comptez 10 minutes.</p>
+  </section>
+
+  <section class="card" id="res" hidden aria-live="polite">
+    <div class="resultat">
+      <div class="score" id="score"></div>
+      <p class="niveau" id="niveau"></p>
+      <p class="sub">La correction est sous chaque question.</p>
+    </div>
+  </section>
+
+  <form id="quiz" novalidate>
+    <section class="card">
+      <label class="champ" for="nom">Votre prénom et nom</label>
+      <input type="text" id="nom" name="nom" autocomplete="name" maxlength="80" required>
+      <div class="hp" aria-hidden="true"><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+    </section>
+    <div id="questions"></div>
+    <div class="barre">
+      <p class="progres" id="progres"></p>
+      <button type="submit" id="envoyer" disabled>Voir mon résultat</button>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </form>
+</main>
+<script>
+{
+const HOOK='https://hook.eu1.make.com/wbyc4xsu58utdna4yu27ftdouxsw39p1';
+const Q=[
+ ["Vous lisez les offres d'emploi d'une entreprise. Quelle phrase doit vous faire penser « prospect BEAM » ?",["« Gérer notre page Instagram »","« Maîtrise d'Excel indispensable »","« Faire circuler les données de production entre nos 4 usines et notre partenaire d'analyse »","« Assurer la sauvegarde nocturne du serveur de fichiers »"]],
+ ["Un studio de post-production envoie chaque soir 300 Go d'images à un monteur à Paris, un étalonneur à Montréal et le client à Londres. Que proposez-vous ?",["Un seul envoi, livré aux 3 destinations","3 envois l'un après l'autre","Un outil de synchronisation de dossiers","Un CDN"]],
+ ["Un assureur fait travailler experts, garages et un prestataire de drones sur ses sinistres. Chacun ne doit voir QUE sa partie. Que proposez-vous ?",["Donner à tous un compte sur le serveur de l'assureur","Des e-mails avec pièces jointes","Un VPN pour tout le monde","Une Room : chacun entre sur invitation, avec des droits par canal"]],
+ ["Une startup IA garde ses données dans MinIO, sur ses propres serveurs, et veut les envoyer à 3 fournisseurs de GPU.",["Impossible, BEAM ne fait que du cloud","Possible : MinIO est compatible S3, et un seul envoi part vers les 3","Il faut d'abord tout migrer chez AWS","BEAM stocke les données en attendant"]],
+ ["Une entreprise copie chaque nuit ses fichiers d'un bucket AWS Paris vers AWS Francfort. Votre avis ?",["Cas idéal pour BEAM","Il faut une Room","Mauvais cas : la copie interne du fournisseur le fait déjà","Il faut Studio"]],
+ ["Un éditeur de jeux vidéo a deux besoins. Lequel est un bon cas BEAM ?",["Envoyer chaque nouvelle version interne (200 Go) à ses studios partenaires et à son équipe de tests","Envoyer la mise à jour à 5 millions de joueurs","Les deux","Aucun"]],
+ ["Une entreprise veut que son service d'IA (une simple adresse web) participe à une Room, sans installer BEAM dessus.",["Impossible","Il faut lui donner les clés de stockage","Oui, comme « membre webhook » de la Room","Il faut passer par un VPN"]],
+ ["Une entreprise envoie 2 millions de petits fichiers de 10 Ko, chacun comme un transfert séparé. C'est…",["Le point fort de BEAM","Un mauvais cas pour BEAM","Possible seulement avec une Room","Obligatoirement avec Studio"]],
+ ["Un client demande : « Combien de temps on va gagner, exactement ? » Que répondez-vous ?",["« 50 % garanti »","« 10 fois plus vite »","« Comme un CDN »","« Aucun chiffre ne le prédit : on le mesure avec un test sur vos propres données »"]],
+ ["Un client stocke tout dans Azure Blob et veut y recevoir ses données. Avant de promettre quoi que ce soit…",["Vous vérifiez : Azure Blob n'est pas pris en charge comme point d'arrivée","Aucun problème, tout est compatible","Il faut une Room","Il faut un VPN"]],
+ ["Un labo pharmaceutique partage un jeu de données avec un partenaire pendant 3 mois. Et après le contrat ?",["Le partenaire garde l'accès à vie","Il faut supprimer ses comptes à la main","Les invitations sont limitées dans le temps, et les droits sont refusés par défaut","BEAM supprime les données du partenaire"]],
+ ["Une chaîne de 200 magasins : chaque soir, le siège envoie la même mise à jour (catalogue, prix, vidéo de formation) à tous les magasins. Bon cas ?",["Non, c'est de la diffusion grand public","Oui : une seule source, beaucoup de destinations, de façon régulière","Non, c'est de la sauvegarde","Seulement s'ils sont tous chez AWS"]],
+ ["Une entreprise de drones d'inspection rapporte des téraoctets d'images après chaque mission. Elle doit les envoyer à son équipe IA, au client et à un sous-traitant, sans y penser à chaque fois. Que proposez-vous ?",["Un transfert vers plusieurs destinations, et une Room pour les 3 parties","Studio, pour lancer tout ça automatiquement à chaque fin de mission","Un outil de sauvegarde","A et B ensemble"]],
+ ["Quelle phrase d'un prospect doit vous faire passer à autre chose ?",["« Nous avons un seul serveur, et personne d'autre n'utilise nos données »","« Nos données passent entre 3 clouds et 2 partenaires »","« Nous entraînons des modèles IA sur nos propres données »","« Nos sites partagent les mêmes fichiers chaque semaine »"]],
+ ["Dans une Room, « chaque envoi dit qui l'a reçu ». Pour un client, ça veut dire…",["Un SMS est envoyé à chaque membre","Rien d'utile","Les données sont supprimées après lecture","Une traçabilité : on sait quel membre a bien reçu quoi"]]
+];
+const L='ABCD', $=id=>document.getElementById(id);
+const box=$('questions');
+Q.forEach(([txt,opts],i)=>{
+  const s=document.createElement('section'); s.className='card q'; s.id='q'+(i+1);
+  const h=document.createElement('h2'); const n=document.createElement('span'); n.className='num'; n.textContent=i+1;
+  const t=document.createElement('span'); t.textContent=txt; h.append(n,t); s.append(h);
+  opts.forEach((o,j)=>{
+    const lab=document.createElement('label'); lab.className='opt';
+    const r=document.createElement('input'); r.type='radio'; r.name='q'+(i+1); r.value=L[j];
+    const b=document.createElement('b'); b.textContent=L[j]+')';
+    const sp=document.createElement('span'); sp.textContent=o;
+    lab.append(r,b,sp); s.append(lab);
+  });
+  box.append(s);
+});
+const form=$('quiz');
+function maj(){
+  let n=0; for(let i=1;i<=Q.length;i++){ if(form.querySelector('input[name=q'+i+']:checked')) n++; }
+  form.querySelectorAll('.opt').forEach(l=>l.classList.toggle('choisi',l.firstChild.checked));
+  $('progres').textContent=n+' / '+Q.length+' questions répondues';
+  $('envoyer').disabled=!(n===Q.length && $('nom').value.trim().length>1);
+}
+form.addEventListener('change',maj); $('nom').addEventListener('input',maj); maj();
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const btn=$('envoyer'), msg=$('msg'); btn.disabled=true; msg.className='msg'; msg.textContent='Correction en cours…';
+  const p=new URLSearchParams({nom:$('nom').value.trim()});
+  if($('site_web').value) p.set('site_web',$('site_web').value);
+  for(let i=1;i<=Q.length;i++){ const c=form.querySelector('input[name=q'+i+']:checked'); p.set('q'+i,c?c.value:''); }
+  try{
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),30000);
+    const r=await fetch(HOOK,{method:'POST',body:p,signal:ctl.signal}); clearTimeout(tm);
+    const j=await r.json();
+    if(!j.ok) throw new Error('refus');
+    afficher(j);
+  }catch(err){
+    msg.className='msg err'; msg.textContent="L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez.";
+    btn.disabled=false;
+  }
+});
+
+function afficher(j){
+  const cle=String(j.cle||''), rep=String(j.rep||''), exp=Array.isArray(j.exp)?j.exp:[];
+  const sc=Number(j.score)||0;
+  $('score').textContent=sc+' / '+Q.length;
+  $('niveau').textContent= sc>=13?'Expert : bravo !': sc>=9?'Bon niveau':'On revoit les bases ensemble';
+  form.querySelectorAll('input').forEach(x=>x.disabled=true);
+  for(let i=0;i<Q.length;i++){
+    const s=$('q'+(i+1)), bon=cle[i], donne=rep[i];
+    s.querySelectorAll('.opt').forEach(l=>{
+      const v=l.firstChild.value; l.classList.remove('choisi');
+      if(v===bon) l.classList.add('juste'); else if(v===donne) l.classList.add('faux');
+    });
+    if(exp[i]){ const p=document.createElement('p'); p.className='expl'; p.textContent=(donne===bon?'Juste. ':'Bonne réponse : '+bon+'. ')+exp[i]; s.append(p); }
+  }
+  $('res').hidden=false; form.querySelector('.barre').hidden=true;
+  $('res').scrollIntoView({behavior:'smooth',block:'start'});
+}
+}
+</script>
+</body></html>
